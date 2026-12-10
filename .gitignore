@@ -1,16 +1,8 @@
 node_modules
-public/javascripts
-public/stylesheets
-public/img
 dist
-.DS_Store
-.sass-cache
-dev
 build
-dist
-deploy
 release
-.git
 .tmp
+.DS_Store
 Thumbs.db
 Desktop.ini

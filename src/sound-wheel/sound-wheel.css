@@ -1,0 +1,113 @@
+:host {
+	display: block;
+	aspect-ratio: 1;
+	background: rgba(36, 22, 30, 1);
+	color: #fff;
+	font-family: "Bitter-Regular", Helvetica, Arial, sans-serif;
+	user-select: none;
+	-webkit-user-select: none;
+}
+svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	touch-action: none;
+	-webkit-tap-highlight-color: transparent;
+}
+svg:focus {
+	outline: none;
+}
+svg:focus-visible {
+	outline: 3px solid var(--outline-color, #ffd700);
+	outline-offset: -3px;
+}
+text {
+	fill: currentColor;
+	pointer-events: none;
+}
+.feedback {
+	font-size: 18px;
+	dominant-baseline: text-before-edge;
+}
+.wheel {
+	cursor: crosshair;
+	filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.5));
+	transform-box: view-box;
+	transform-origin: center;
+	animation: wheel-in 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.6s both;
+}
+.wheel image {
+	pointer-events: none;
+}
+.rim {
+	fill: transparent;
+	stroke: #000;
+	stroke-width: 4px;
+}
+.rotator {
+	fill: #fff;
+	stroke: #000;
+	stroke-width: 3px;
+	stroke-linejoin: round;
+	opacity: 0.5;
+	cursor: pointer;
+}
+.rotator[data-active] {
+	opacity: 1;
+}
+.rotator[data-hidden] {
+	opacity: 0;
+	pointer-events: none;
+}
+[data-node] circle {
+	stroke: #000;
+	stroke-width: 2px;
+	cursor: pointer;
+}
+svg[data-dragging],
+svg[data-dragging] * {
+	cursor: move;
+}
+.record {
+	cursor: pointer;
+}
+.record-ring {
+	fill: #000;
+	stroke: red;
+	stroke-width: 1px;
+}
+.record-icon {
+	fill: red;
+	stroke: #000;
+	stroke-width: 2px;
+}
+.record-label {
+	font-size: 18px;
+	text-anchor: middle;
+	dominant-baseline: text-before-edge;
+}
+.tip {
+	opacity: 0.75;
+	pointer-events: none;
+}
+.tip path {
+	fill: #000;
+	stroke-linejoin: round;
+	filter: drop-shadow(4px 4px 6px rgba(0, 0, 0, 0.3));
+}
+.tip text {
+	fill: #fff;
+	font-size: 15px;
+	text-anchor: middle;
+}
+@keyframes wheel-in {
+	from {
+		opacity: 0;
+		transform: scale(0.8);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.wheel {
+		animation: none;
+	}
+}
